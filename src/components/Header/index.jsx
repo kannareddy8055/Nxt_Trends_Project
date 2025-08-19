@@ -1,14 +1,24 @@
 import {Link} from 'react-router'
 import Cookies from 'js-cookie'
 import {useNavigate} from 'react-router'
-
+import CartContex from '../../context/CartContext'
+import {use} from 'react'
 import './index.css'
 
 const Header = () => {
+  const value = use(CartContex)
+  const {cartList} = value
   const navigate = useNavigate()
   const onClickLogout = () => {
     Cookies.remove('jwt_token')
     navigate('/login', {replace: true})
+  }
+  const renderCartItemsCount = () => {
+    if (cartList.length > 0) {
+      return <span className="cart-count-badge">{cartList.length}</span>
+    } else {
+      return null
+    }
   }
 
   return (
@@ -56,6 +66,7 @@ const Header = () => {
             <li className="nav-menu-item">
               <Link to="/cart" className="nav-link">
                 Cart
+                {renderCartItemsCount()}
               </Link>
             </li>
           </ul>
@@ -96,6 +107,7 @@ const Header = () => {
                 alt="nav cart"
                 className="nav-bar-img"
               />
+              {renderCartItemsCount()}
             </Link>
           </li>
         </ul>

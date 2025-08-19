@@ -1,17 +1,28 @@
 import Header from '../Header'
+import CartListView from '../CartListView'
+import CartContext from '../../context/CartContext'
+import {use} from 'react'
 import './index.css'
-
-const Cart = () => (
-  <>
-    <Header />
-    <div className="cart-container">
-      <img
-        src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-cart-img.png"
-        alt="cart"
-        className="cart-img"
-      />
-    </div>
-  </>
-)
+import EmptyCartView from '../EmptyCartView'
+const Cart = () => {
+  const value = use(CartContext)
+  const {cartList} = value
+  const showEmptyView = cartList.length === 0
+  return (
+    <>
+      <Header />
+      <div className="cart-container">
+        {showEmptyView ? (
+          <EmptyCartView />
+        ) : (
+          <div className="cart-content-container">
+            <h1 className="cart-heading">My Cart</h1>
+            <CartListView />
+          </div>
+        )}
+      </div>
+    </>
+  )
+}
 
 export default Cart
